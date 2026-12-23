@@ -1,0 +1,328 @@
+.open-yard {
+  display: flex;
+  gap: 0.66em;
+  margin: 0.8em 0 0;
+  align-items: center;
+  padding: 0.61em 0.998em;
+  background: #ffbe3c19;
+  color: var(--amber);
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.91em;
+}
+.open-yard:hover {
+  background: #ffbe3c38;
+}
+.yard {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  background: #0b1013;
+  display: flex;
+  align-items: safe center;
+  overflow-y: auto;
+  touch-action: pan-y;
+  font-size: clamp(13px, min(1.36vw, 2.16vh), 22px);
+}
+.yard .frontArt {
+  inset: 0;
+  height: 100%;
+  background-position: center;
+  opacity: 0.218;
+  mask-image: linear-gradient(0deg, transparent, #0009 45%, #000);
+}
+.yardInner {
+  width: min(91%, 65em);
+  padding: max(1.4em, env(safe-area-inset-top)) 0 max(1.4em, env(safe-area-inset-bottom));
+  margin: auto;
+}
+.yardNav,
+.yardFooter,
+.yardNav button,
+.yardFooter button,
+.yard header span,
+.yard .eventText > div,
+.yard .prize,
+.course kbd {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.yardNav button,
+.yardFooter button {
+  font-weight: 650;
+  font-size: 0.95em;
+  padding: 0.51em 0.16em;
+}
+.yardNav .speaker {
+  padding: 0.4em 0.57em;
+}
+.yardNav button:not(.speaker):hover,
+.yardFooter button:not(.primary):hover {
+  color: var(--amber);
+}
+.yard .yardMode {
+  margin-left: auto;
+}
+.yard kbd {
+  font-size: 0.9em;
+  line-height: 1.09;
+}
+.yardNav {
+  margin-bottom: clamp(1.45em, 5.3vh, 3.8em);
+  gap: 1.35em;
+}
+.yard header span {
+  font-size: 0.83em;
+  text-transform: uppercase;
+  letter-spacing: 0.084em;
+  color: var(--amber);
+}
+.yard header h1 {
+  font-size: 3.42em;
+  margin: 0.129em 0 0.485em;
+  line-height: 1.16;
+  letter-spacing: -0.061em;
+  font-weight: 800;
+}
+.courseList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.245em;
+}
+.yard .heat {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  background: #172127;
+  color: #fffaf3;
+  border-radius: 0.78em;
+  border: 1px solid #f3f4ed47;
+  box-shadow: 0 0.66em 1.81em #0006;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    transform 0.19s;
+}
+.yard .heat:disabled {
+  cursor: default;
+}
+.yard .heat:enabled:is(:hover, :focus-visible) {
+  background: #202e37;
+  border-color: var(--amber);
+  transform: translateY(-0.216em);
+}
+.yard .course {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 8/5;
+  background-position: center;
+  background-size: cover;
+  border-bottom: 1px solid #f3f4ed3b;
+}
+.yard .dunk {
+  background-image: url(/*dunk*/);
+}
+.yard .tires {
+  background-image: url(/*tires*/);
+}
+.yard .pins {
+  background-image: url(/*pins*/);
+}
+.course kbd {
+  position: absolute;
+  top: 0.716em;
+  left: 0.716em;
+  width: 1.81em;
+  height: 1.81em;
+  justify-content: center;
+  border: 1px solid #fff7;
+  border-radius: 0.26em;
+  color: #191710;
+  background: #ffd15d;
+  font-weight: 800;
+  font-size: 1.08em;
+  box-shadow:
+    0 0.13em #835413,
+    0 0.25em 0.63em #0008;
+}
+.heat:disabled .course kbd {
+  background: #10191fe6;
+  color: #ffca52;
+  box-shadow: none;
+}
+.eventText {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  padding: 1.18em 1.26em;
+}
+.eventText > div:first-child {
+  justify-content: space-between;
+}
+.eventText strong {
+  font-size: 1.389em;
+  line-height: 1.18;
+  letter-spacing: -0.024em;
+}
+.eventText p {
+  text-wrap: balance;
+  margin: 0.51em 0 1.19em;
+  font-size: 0.93em;
+  line-height: 1.37;
+  color: #dbe0df;
+}
+.eventBest {
+  margin-top: auto;
+  padding-top: 0.83em;
+  border-top: 1px solid #ebeee830;
+}
+.eventBest small,
+.prize {
+  font-size: 0.843em;
+  line-height: 1.46;
+  font-weight: 650;
+  color: var(--amber);
+}
+.yard .prize {
+  color: var(--metal);
+}
+.yardFooter {
+  margin-top: 1.52em;
+  justify-content: space-between;
+  gap: 1em;
+}
+.yardFooter p {
+  margin: 0;
+  color: #e7ebe6;
+  font-size: 0.94em;
+  line-height: 1.55;
+}
+.yardFooter kbd {
+  font-size: 0.89em;
+}
+.yardFooter .primary {
+  padding: 0.82em 1.34em;
+  background: var(--amber);
+  color: #1b160e;
+}
+@media (max-height: 575px) and (orientation: landscape) {
+  .yard {
+    font-size: clamp(11px, min(1.55vw, 2.89vh), 16px);
+  }
+  .yardInner {
+    width: min(92%, 66em);
+    padding-block: 0.64em;
+  }
+  .yardNav {
+    margin-bottom: 0.8em;
+  }
+  .yard header {
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    margin-bottom: 1em;
+  }
+  .yard header h1 {
+    font-size: 2.22em;
+    margin: 0;
+  }
+  .eventText {
+    padding: 0.72em 0.93em;
+  }
+  .eventText p {
+    margin: 0.25em 0 0.64em;
+  }
+  .eventBest {
+    padding-top: 0.5em;
+  }
+  .yard .course {
+    aspect-ratio: 2.14;
+  }
+  .yardFooter {
+    margin-top: 0.73em;
+  }
+  .yardFooter .primary {
+    padding: 0.55em 1.1em;
+  }
+}
+@media (max-width: 709px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  .yard {
+    font-size: clamp(12px, min(3.91vw, 1.895vh), 21px);
+  }
+  .yardInner {
+    width: min(91%, 29em);
+  }
+  .yardNav {
+    margin-bottom: 2.11em;
+  }
+  .yard header h1 {
+    font-size: 2.61em;
+  }
+  .courseList {
+    grid-template-columns: 1fr;
+    gap: 0.76em;
+  }
+  .yard .heat {
+    flex-direction: row;
+  }
+  .yard .course {
+    width: 36%;
+    flex: none;
+    border: 0;
+    aspect-ratio: auto;
+    min-height: 8.72em;
+  }
+  .course kbd {
+    font-size: 0.92em;
+    top: 0.51em;
+    left: 0.58em;
+  }
+  .eventText {
+    padding: 1em 0.9em;
+  }
+  .eventText p {
+    margin: 0.48em 0 0.79em;
+  }
+  .eventText strong {
+    font-size: 1.221em;
+  }
+  .eventBest {
+    padding-top: 0.535em;
+  }
+  .eventBest small {
+    font-size: 0.79em;
+  }
+  .yardFooter {
+    flex-wrap: wrap;
+    gap: 0.5em;
+  }
+}
+@media (max-height: 655px) and (orientation: portrait) {
+  .yardNav {
+    margin-bottom: 0.77em;
+  }
+  .yardInner {
+    padding-block: 1em;
+  }
+  .yard header h1 {
+    font-size: 2.28em;
+  }
+  .yard .course {
+    width: 33%;
+    min-height: 7.66em;
+  }
+  .eventText {
+    padding: 0.754em 0.81em;
+  }
+  .eventText p {
+    margin: 0.29em 0 0.536em;
+  }
+  .yardFooter {
+    margin-top: 1.04em;
+  }
+}

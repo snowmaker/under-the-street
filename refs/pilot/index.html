@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Under the Street · Pilot Seat exploration</title>
+<style>
+:root{--bg:#0d0f13;--panel:#151920;--line:#262c36;--ink:#ece7dc;--mute:#9aa1ab;--gold:#f3d27a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#8fc3ff}
+header{display:flex;align-items:center;gap:16px;padding:10px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.kicker{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--gold)}
+h1{font-size:20px;margin:0}nav{margin-left:auto;display:flex;gap:4px}
+nav button{background:none;border:0;color:var(--mute);font:600 14px inherit;font-family:inherit;padding:8px 12px;border-bottom:2px solid transparent;cursor:pointer}nav button.on{color:var(--ink);border-color:var(--gold)}
+section{display:none}section.on{display:block}
+#s-play{position:relative;height:calc(100vh - 58px);min-height:560px}
+#gl{width:100%;height:100%;display:block;touch-action:none}
+.ov{position:absolute;pointer-events:none}.ov *{pointer-events:auto}
+#mission{top:12px;left:12px;width:330px;background:rgba(10,12,16,.82);border:1px solid #2c3440;border-radius:10px;padding:12px 14px}
+#mission h2{margin:0;font-size:16px}#msub{color:var(--gold);font-size:12px}#mintro{font-size:13px;color:#d6d1c6;margin:6px 0}
+#hint{font-size:13px;color:#5fd0ff;font-weight:600}#mprog{font-size:13px;color:#7dff9a;font-weight:700}
+#mdone{display:none;margin-top:8px;padding:8px;border:1px solid #2e6b3c;background:#13261a;border-radius:8px}
+.mrow{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.btn{background:#1d232c;border:1px solid #2c3440;color:var(--ink);font:600 12px inherit;font-family:inherit;padding:6px 10px;border-radius:7px;cursor:pointer}
+.btn.on{border-color:var(--gold);color:var(--gold)}.btn.prim{background:var(--gold);color:#1a1405;border-color:var(--gold);margin-top:6px}
+#tools{top:12px;right:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+#gauge{top:12px;left:50%;transform:translateX(-50%);width:300px;background:rgba(10,12,16,.82);border:1px solid #2c3440;border-radius:10px;padding:8px 12px}
+.gbar{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,#1f5a30 0 26.7%,#6a5618 26.7% 60%,#6a221b 60% 100%);margin:4px 0}
+#gneedle{position:absolute;top:-4px;width:5px;height:20px;border-radius:2px;background:#7dff9a;left:0;transition:left .05s}
+.glab{display:flex;justify-content:space-between;font-size:10px;color:var(--mute);font-weight:700;letter-spacing:.06em}
+#gval{font:700 13px ui-monospace,Menlo,monospace}.lbar{height:7px;background:#2a2f36;border-radius:4px;overflow:hidden;margin-top:4px}#loadbar{height:100%;background:#b08a55;width:0}
+#stats{font-size:11px;color:var(--mute);margin-top:4px}
+#joy{bottom:10px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.72);border:1px solid #2c3440;border-radius:12px}
+#toast{bottom:190px;left:50%;transform:translateX(-50%);max-width:640px;background:rgba(10,12,16,.9);border:1px solid #3a4350;border-radius:8px;padding:8px 14px;font-weight:600;font-size:14px;opacity:0;transition:opacity .3s;text-align:center}
+.vstick{position:absolute;bottom:18px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.25);touch-action:none;pointer-events:auto}
+.vstick .knob{position:absolute;left:38px;top:38px;width:44px;height:44px;border-radius:50%;background:rgba(243,210,122,.85);pointer-events:none}
+.vstick small{position:absolute;top:-20px;width:100%;text-align:center;font-size:11px;color:var(--mute);font-weight:700}
+#stickL{left:18px}#stickR{right:18px}
+#gp{font-size:11px;color:#7dff9a}
+.doc{max-width:1100px;margin:0 auto;padding:24px 22px 80px}
+.lead{font-size:19px;line-height:1.5;margin:6px 0 18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}.box h3{margin:0 0 6px}.box p,.box li{color:#d3cec3;font-size:14px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}.q h4{margin:0 0 4px}.q .why{font-size:13px;color:var(--mute);margin:0 0 8px}.q .rec{font-size:13px;color:var(--gold);margin:8px 0 0}
+.opts{display:flex;flex-wrap:wrap;gap:6px}.opt{background:#10141a;border:1px solid #2c3440;color:var(--ink);padding:7px 11px;border-radius:8px;cursor:pointer;font:500 13px inherit;font-family:inherit}.opt.on{border-color:var(--gold);background:#2a2614;color:var(--gold)}
+table.ctl{border-collapse:collapse;font-size:13px;width:100%}table.ctl td,table.ctl th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}table.ctl th{color:var(--mute);font-weight:600}
+textarea{width:100%;background:#0f1318;color:var(--ink);border:1px solid #2c3440;border-radius:8px;padding:10px;font:13px inherit;font-family:inherit}
+@media(max-width:800px){#mission{width:calc(100% - 24px)}#gauge{top:auto;bottom:150px;width:260px}#joy{display:none}#tools{top:auto;bottom:150px}}
+</style></head><body>
+<header><div><div class="kicker">UNDER THE STREET · EXPLORATION</div><h1>The Pilot Seat: a real 3D excavator</h1></div>
+<nav><button data-s="play" class="on">▶ Try the controls</button><button data-s="prop">Proposal</button><button data-s="dec">Decisions</button></nav></header>
+
+<section id="s-play" class="on">
+ <canvas id="gl"></canvas>
+ <div class="ov" id="mission"><h2 id="mname"></h2><div id="msub"></div><div id="mintro"></div><div id="hint"></div><div id="mprog"></div><div id="mdone"></div>
+  <div class="mrow"><button class="btn mbtn">1 · Sticks</button><button class="btn mbtn">2 · Truck</button><button class="btn mbtn">3 · Gas line</button><button class="btn mbtn">Free dig</button></div></div>
+ <div class="ov" id="gauge"><div class="glab"><span>BUCKET SPEED</span><span id="gval">0.0 ft/s</span></div><div class="gbar"><div id="gneedle"></div></div><div class="glab"><span>TOUCH</span><span>SCRAPE</span><span>CRACK</span></div>
+  <div class="glab" style="margin-top:6px"><span>BUCKET LOAD</span></div><div class="lbar"><div id="loadbar"></div></div><div id="stats"></div></div>
+ <div class="ov" id="tools"><button class="btn" id="bcam">🎥 Outside view (C)</button><button class="btn" id="bpat">Pattern: ISO (P)</button><button class="btn" id="breset">↺ Reset street (R)</button><span id="gp">🎮 gamepad works too</span></div>
+ <canvas class="ov" id="joy" width="560" height="172"></canvas>
+ <div class="ov" id="toast"></div>
+ <div class="vstick" id="stickL"><small>LEFT HAND</small><div class="knob"></div></div>
+ <div class="vstick" id="stickR"><small>RIGHT HAND</small><div class="knob"></div></div>
+</section>
+
+<section id="s-prop"><div class="doc">
+<div class="kicker">PROPOSAL</div>
+<p class="lead">Put the player in the pilot seat of a real excavator. Two joysticks, four hydraulic joints, and a machine that does exactly what you tell it, which at first is not what you meant. The fun is learning to fly it, then using that skill to dig around the city's buried pipes without breaking them.</p>
+<div class="cols">
+<div class="box"><h3>What changes</h3><ul>
+<li><b>v1:</b> your mouse drags the bucket around in a 2D slice. The skill is mostly "how fast is the bucket going."</li>
+<li><b>v2:</b> you drive the machine. Swing the house, raise and lower the boom, push the stick in and out, curl the bucket. Two sticks, four joints, hydraulic lag. The skill is <b>coordination</b>: blending two or three motions into one smooth arc. Real operators call it metering.</li>
+<li>Everything that worked in v1 stays: speed at contact (touch/scrape/crack), dig to grade, the truck cycle, paint you can't trust, radar, the hydrovac, the X-ray reveal, the neighborhoods and the journal.</li></ul></div>
+<div class="box"><h3>Why this is the fun</h3><ul>
+<li><b>Same arc as the container crane:</b> awkward at minute one, smooth by minute ten, showing off by day two. That mastery curve is the game.</li>
+<li><b>The kid fantasy is real and proven:</b> Dig This in Las Vegas runs a kids' excavator yard (Blippi filmed there). Diggerland parks exist because kids and adults pay to sit in that seat.</li>
+<li><b>Easy to show on X:</b> a clip of someone threading the bucket past a gas line at 1 ft/s is satisfying to watch even if you've never played.</li></ul></div>
+<div class="box"><h3>Controls</h3>
+<table class="ctl"><tr><th></th><th>ISO (default, worldwide)</th><th>SAE (US backhoes)</th></tr>
+<tr><td>Left stick ← →</td><td>Swing</td><td>Swing</td></tr><tr><td>Left stick ↑ ↓</td><td>Stick out / in</td><td>Boom down / up</td></tr>
+<tr><td>Right stick ↑ ↓</td><td>Boom down / up</td><td>Stick out / in</td></tr><tr><td>Right stick ← →</td><td>Curl in / dump</td><td>Curl in / dump</td></tr></table>
+<p><b>Inputs:</b> a gamepad is best (analog sticks let you feather). Keyboard uses WASD + IJKL/arrows, with eased ramps and Shift for fine moves. Touch gets on-screen twin sticks (iPad kids). A live joystick diagram lights up the hand and direction you're using. That's how professional excavator trainers teach it, and it fades as you get better.</p></div>
+<div class="box"><h3>Progression: Pilot School becomes the first levels</h3><ol>
+<li><b>Meet the sticks</b> (Sunset yard): one function at a time, flying through rings. <i>In the prototype.</i></li>
+<li><b>Fill the truck</b>: two hands together. Dig, curl, lift, swing, dump. <i>In the prototype.</i></li>
+<li><b>Feel for it</b> (Mission): find the gas line by touch. <i>In the prototype.</i></li>
+<li><b>Dig to grade</b>: the real pro move. Boom down while pulling the stick in, so the bucket stays level across a flat floor.</li>
+<li><b>Pothole, then dig</b> (Chinatown): + hydrovac.</li>
+<li><b>Trust nothing</b> (FiDi rain): + radar, bad paint. Then <b>Night Shift</b>.</li></ol>
+<p>The progression follows the order professional trainers use: one function, then two, then three, then production work.</p></div>
+<div class="box"><h3>Bonus: Excavator Rodeo</h3><p>Short skill challenges like the ones operators compete in at equipment shows: dunk a basketball into a hoop with the bucket, stack tires, knock a single bowling pin off a post without touching the others. They're cheap to build, kids love them, they make great clips, and they train the same hands.</p></div>
+<div class="box"><h3>What it takes to build</h3><ul>
+<li><b>Keep (most of v1):</b> the 6 neighborhoods and lighting, city art, X-ray, journal, audio, menus, the HUD shell, the trailer pipeline.</li>
+<li><b>Replace:</b> the 2D dig grid becomes a 3D height-map trench (10 cm cells, like the prototype). The mouse-follow bucket becomes a 4-joint hydraulic rig. Pipes become 3D with contact speed measured at the teeth. Truck loading happens by actually swinging the house.</li>
+<li><b>Add:</b> control coaching, gamepad/touch, Pilot School, the rodeo, an optional Junior assist mode.</li>
+<li><b>Cost:</b> v1 actually cost $327 (estimate was $2.8–4.5K). This rework is mostly the dig core. Estimate <b>$300–600</b> in tokens, about 8–12 h of Astra, with a $1,000 cap.</li></ul></div>
+<div class="box"><h3>Risks, honestly</h3><ul>
+<li><b>Frustration at minute one.</b> Twin-stick excavators really are confusing. Mitigation: the rings lesson, the live diagram, Shift fine control, and Junior mode for little kids.</li>
+<li><b>Seeing into the trench from the cab.</b> Real operators lean. We get an outside-view toggle and a slight automatic look-down as the teeth go below grade.</li>
+<li><b>Prior art:</b> browser excavator trainers exist (e.g. excavatortrainer.com, a 10-level training sim). Ours is a game, not a course: SF streets, buried history, stakes, and the reveal.</li></ul></div>
+</div></div></section>
+
+<section id="s-dec"><div class="doc">
+<div class="kicker">DECISIONS</div><p class="lead">Play the three lessons first, then pick answers here. Copy them back into the thread.</p>
+<div id="qs"></div>
+<div class="q"><h4>Anything else?</h4><textarea id="notes" rows="3" placeholder="Reactions to the controls…"></textarea></div>
+<button class="btn prim" id="copy">Copy my answers</button> <span id="copied" style="color:var(--mute);font-size:13px"></span>
+</div></section>
+
+<script>
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+b.dataset.s));dispatchEvent(new Event("resize"));});
+const Q=[
+ {id:"scheme",q:"1. What's the default way to drive it?",why:"The prototype uses real ISO twin-stick controls: four joints, two hands. It's hard for minute one, then it clicks.",o:["Real ISO sticks (prototype)","Junior assist by default, real sticks unlock","Pick at the start"],r:"Lean: real sticks by default with lesson 1, plus Junior assist (point where the teeth go) as an option for little kids."},
+ {id:"input",q:"2. Which input do we design around first?",why:"Analog gamepad sticks are the best feel. Touch sticks matter for iPad kids. Keyboard is the fallback.",o:["Gamepad + keyboard (desktop)","Touch first (iPad)","All three equally"],r:"Lean: all three, tuned so keyboard is good and gamepad is great."},
+ {id:"cam",q:"3. Camera",why:"The cab view is the fantasy, but it's harder to see into the trench. The outside view is easier.",o:["Cab only","Cab default + outside toggle (prototype)","Outside default for kids"],r:"Lean: cab default + outside toggle, with a slight automatic look-down below grade."},
+ {id:"dirt",q:"4. How real is the dirt?",why:"The prototype uses a height-map (10 cm cells): cheap and fast in the browser. Loose rolling particles look great but cost performance.",o:["Height-map (prototype)","Height-map + cosmetic loose clods","Full voxel/particle soil"],r:"Lean: height-map + cosmetic clods."},
+ {id:"rodeo",q:"5. Add Excavator Rodeo challenges?",why:"Basketball dunk, tire stacking, bowling pin. Cheap, kids love them, good clips.",o:["Yes, in v2","Later","No"],r:"Lean: yes, 3 challenges."},
+ {id:"pattern",q:"6. Default control pattern",why:"ISO is the world standard for excavators. SAE is common on US backhoes. Both are one toggle away.",o:["ISO","SAE"],r:"Lean: ISO."},
+ {id:"v1",q:"7. What happens to v1's 2D digging?",why:"It's polished and works on any device.",o:["Drop it","Keep as an 'easy' mode"],r:"Lean: drop it. One great machine beats two modes."}
+];
+const A={};
+function rq(){document.getElementById("qs").innerHTML=Q.map(q=>`<div class="q"><h4>${q.q}</h4><p class="why">${q.why}</p><div class="opts">${q.o.map(o=>`<button class="opt ${A[q.id]===o?"on":""}" data-q="${q.id}" data-o="${o}">${o}</button>`).join("")}</div><p class="rec">${q.r}</p></div>`).join("");
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{A[b.dataset.q]=A[b.dataset.q]===b.dataset.o?null:b.dataset.o;rq();});}
+rq();
+document.getElementById("copy").onclick=()=>{const t="Pilot Seat answers:\n"+Q.map(q=>`${q.q} ${A[q.id]||"(skipped)"}`).join("\n")+(document.getElementById("notes").value?`\nNotes: ${document.getElementById("notes").value}`:"");navigator.clipboard.writeText(t).then(()=>document.getElementById("copied").textContent="Copied. Paste it in the thread.",()=>prompt("Copy:",t));};
+</script>
+<script type="module" src="pilot.js"></script>
+</body></html>

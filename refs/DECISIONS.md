@@ -1,0 +1,14 @@
+# Under the Street: binding client decisions
+1. Player = a utility crew in modern-day San Francisco. Pure job sim, no explorer mode. Standalone brand (no "Bay Works").
+2. Strikes are soft: fines + delays + star rating (★★★ = no cracks, ≤1 scrape, ≥92% grade accuracy, under par). Never a game over.
+3. Camera = 3D street (cab / over-the-shoulder view of the excavator) + **Tab toggles an X-ray cutaway** (soil translucent, utilities glow in 811 colors, soil layers labelled). X-ray is LOCKED during a shift and unlocks when the shift is done (the reveal). Visual anchor for the in-game look: refs/visual/ut-02-xray-cutaway.jpg; cab/HUD: ut-03; trailer hero: ut-06.
+4. Streets are composite and **randomly generated every attempt** (positions, depths, paint error); no layout is ever memorizable. No real utility maps.
+5. Teaching = journal cards with true stories + source links (refs/prototype/content.js CARDS). Easy surface, deep journal.
+6. Stories in v1: buried Gold Rush ships, 1906 rubble + AWSS high-pressure fire system, cable car channel, brick-circle cisterns, combined sewer, downtown steam.
+7. Core skill (protect above all): the BUCKET has momentum/lag; contact speed decides touch (green) / scrape (yellow) / crack (red), shown on a speed gauge. Dig-to-grade with an overdig/accuracy score. Bucket load + swing-to-dump-truck cycle. The HYDROVAC is precise (no lag), cannot break anything, but is very slow and has a tank (dump = +15 min); it can't cut asphalt. Keep the delta between them LARGE. Ground radar shows hyperbolas (apex = depth).
+8. Levels add ONE new idea each, with locked tools shown as 🔒 "unlocks in level N": 1 Dig to grade (bucket only) → 2 Feel for it (find gas line by touch) → 3 Pothole then dig (+hydrovac) → 4 Trust nothing (+radar, bad paint, unmarked line) → Night Shift (endless, harder each shift; brag stat = shifts without a crack).
+9. Each level is a visually distinct SF neighborhood + lighting: Outer Sunset clear morning (pastel row houses, dune sand), Mission sunny afternoon (Victorians, palms, murals), Chinatown late night (neon, lanterns), Financial District rainy night (towers, Transamerica), plus Dogpatch dusk and Russian Hill/Nob Hill dawn rain for Night Shift.
+10. Weather: **rain = hard mode** (spoil ~40% heavier, bucket slides/overshoots more, trench floods and hides the floor (hydrovac pumps water but fills its tank), walls cave in, faster as water rises). **Fog = atmosphere only**, no gameplay effect. Any level can be replayed in rain hard mode.
+11. Paint marks use plain words (GAS, WATER…) in early levels.
+12. Hero shot / trailer = split screen: the street above, everything under it glowing below (refs/visual/ut-06-hero-splitscreen.jpg).
+13. Build approach: dig in a vertical 2D plane (the prototype's cell grid) and extrude the trench profile across the trench width in 3D. Do NOT build fully volumetric 3D terrain.

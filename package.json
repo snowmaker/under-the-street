@@ -1,0 +1,27 @@
+{
+  "name": "under-the-street",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/autopilot.mjs",
+    "shot": "scripts/serve.sh && scripts/one-browser.sh node tests/seat-view.mjs",
+    "test:all": "node scripts/checks.mjs",
+    "test:stress": "node scripts/checks.mjs --stress",
+    "test:pointer": "scripts/serve.sh && scripts/one-browser.sh node tests/secondary-inputs.mjs",
+    "test:browser": "scripts/check-browser.sh",
+    "test:pro": "node tests/autopilot.mjs --pro && node tests/contact-tiers.mjs && node tests/no-plane.mjs",
+    "test:pro:browser": "scripts/check-browser.sh pro1280 pro1440 impacts",
+    "test:junior": "node tests/autopilot.mjs --junior",
+    "test:junior:browser": "scripts/check-browser.sh junior guided"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7",
+    "playwright": "1.60.0",
+    "prettier": "3.5.3"
+  }
+}
